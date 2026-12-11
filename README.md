@@ -79,6 +79,7 @@ step-by-step.
 | `ios-app/PersianCalendar/Data/` | Settings, event repository, athan scheduling, language bundles |
 | `ios-app/PersianCalendar/UI/` | Screens, one directory per screen |
 | `ios-app/PersianCalendarTests/` | XCTest suite, largely ported from the Android unit tests |
+| `ios-app/scripts/` | Shared shell helpers for the build scripts (finding Xcode) |
 | `port-reference/` | The upstream Kotlin libraries and `events.json` the port was checked against |
 | `ipa/` | IPA packaging notes (the binary itself is a release asset, not tracked) |
 
