@@ -5,36 +5,21 @@
 #   ./run.sh --shot out.png  ...then capture a screenshot
 #   DEVICE="iPhone Air" ./run.sh
 #
-# If DEVELOPER_DIR is unset or stale, the script uses an installed Xcode.
+# If DEVELOPER_DIR is unset or stale, scripts/find-xcode.sh picks an installed Xcode.
 set -e
 cd "$(dirname "$0")"
 
-if [ -z "${DEVELOPER_DIR:-}" ] || [ ! -d "$DEVELOPER_DIR" ]; then
-  for candidate in \
-    /Applications/Xcode.app/Contents/Developer \
-    /Applications/Xcode-beta.app/Contents/Developer \
-    "$(xcode-select -p 2>/dev/null || true)"
-  do
-    if [ -n "$candidate" ] && [ -d "$candidate" ]; then
-      export DEVELOPER_DIR="$candidate"
-      break
-    fi
-  done
-fi
-
-if [ -z "${DEVELOPER_DIR:-}" ] || [ ! -d "$DEVELOPER_DIR" ]; then
-  echo "Unable to find Xcode. Install Xcode or set DEVELOPER_DIR." >&2
-  exit 1
-fi
+. ./scripts/find-xcode.sh
 
 DEVICE="${DEVICE:-iPhone 17}"
 DERIVED_DATA_PATH="${DERIVED_DATA_PATH:-$PWD/build/DerivedData}"
 BUNDLE_ID=com.byagowi.persiancalendar.ios
 
 SHOT=""
-if [ "$1" = "--shot" ]; then
+if [ "${1:-}" = "--shot" ]; then
     SHOT="${2:-screenshot.png}"
-    shift 2
+    shift
+    if [ $# -gt 0 ]; then shift; fi
 fi
 
 echo "==> Building"
