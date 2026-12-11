@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build output from build.sh, run.sh and make-ipa.sh (all under ios-app/build/)
+ios-app/build/
+DerivedData/
+*.xcarchive
+
+# The packaged app is a release asset, not tracked (see ipa/README.md)
+*.ipa
+
+# Screenshots from ./run.sh --shot (the README's screenshot lives in docs/)
+ios-app/*.png
+
+# Swift Package Manager
+.swiftpm/
+.build/
